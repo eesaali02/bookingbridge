@@ -9,3 +9,13 @@ def say_hello():
 @app.get("/health")
 def health_check(): 
     return {"status": "ok"}
+
+events = []
+@app.post("/webhooks/bookings")
+def receive_booking_event(event: dict):
+    events.append(event)
+    return {"message": "Event received", "event": event}
+
+@app.get("/events")
+def get_events():
+    return {"events": events}
