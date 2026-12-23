@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from schemas import Booking
 
 app = FastAPI()
 
@@ -12,7 +13,7 @@ def health_check():
 
 events = []
 @app.post("/webhooks/bookings")
-def receive_booking_event(event: dict):
+def receive_booking_event(event: Booking):
     events.append(event)
     return {"message": "Event received", "event": event}
 

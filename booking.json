@@ -1,15 +1,15 @@
 {
-    "booking_id": "1",
+    "booking_id": 1,
     "user": {
-        "id": "1",
+        "id": 1,
         "name": "John Doe",
         "email": "john.doe@example.com"
     },
     "service": {
-        "id": "1",
+        "id": 1,
         "name": "Haircut",
         "price": 25.00,
-        "currencty": "CAD",
+        "currency": "CAD",
         "duration_minutes": 30
     },
     "appointment_date_time": "2024-06-15T14:30:00Z",
