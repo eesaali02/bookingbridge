@@ -21,3 +21,26 @@ class Booking(BaseModel):
     appointment_date_time: datetime
     event_type: Literal["booking.created", "booking.updated", "booking.cancelled"]
     status: Literal["confirmed", "pending", "cancelled"]
+
+    model_config = {
+                    "json_schema_extra": {
+                        "example": {
+                "booking_id": 1,
+                "user": {
+                    "id": 1,
+                    "name": "John Doe",
+                    "email": "john.doe@example.com"
+                },
+                "service": {
+                    "id": 1,
+                    "name": "Haircut",
+                    "price": 25.00,
+                    "currency": "CAD",
+                    "duration_minutes": 30
+                },
+            "appointment_date_time": "2024-06-15T14:30:00Z",
+            "event_type": "booking.created",
+            "status": "confirmed"
+        }
+    }
+}

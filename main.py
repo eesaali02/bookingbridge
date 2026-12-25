@@ -3,7 +3,7 @@ from schemas import Booking
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-app = FastAPI()
+app = FastAPI(title="Booking Webhook Receiver", description="A FastAPI application to receive booking events via webhooks.", version="0.1.0")
 
 @app.exception_handler(RequestValidationError)
 def validation_exception_handler(request: Request, exc: RequestValidationError):
@@ -26,20 +26,16 @@ def validation_exception_handler(request: Request, exc: RequestValidationError):
         }
     )
 
-@app.get("/hello")
-def say_hello():
-    return {"message": "Hello"}
-
-@app.get("/health")
+@app.get("/health", tags=["Health Check"], summary="Health Check Endpoint", description="Returns the health status of the application.")
 def health_check(): 
     return {"status": "ok"}
 
 events = []
-@app.post("/webhooks/bookings")
+@app.post("/webhooks/bookings", tags=["Webhooks"], summary="Receive Booking Event", description="Receive a booking event via webhook.")
 def receive_booking_event(event: Booking):
     events.append(event)
     return {"message": "Event received", "event": event}
 
-@app.get("/events")
+@app.get("/events", tags=["Events"], summary="Get All Events", description="Retrieve all received booking events.")
 def get_events():
     return {"events": events}
